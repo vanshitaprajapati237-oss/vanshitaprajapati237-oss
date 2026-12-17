@@ -1,0 +1,13 @@
+metric,value
+input_rows,525.0
+exact_duplicates_removed,25.0
+rows_after_deduplication,500.0
+invalid_date_rows_after_deduplication,10.0
+missing_unit_price_rows_after_deduplication,8.0
+overlap_invalid_date_and_missing_price,1.0
+quarantined_rows,17.0
+accepted_rows,483.0
+duplicate_order_id_rows_after_exact_deduplication,0.0
+returned_accepted_rows,39.0
+non_returned_accepted_rows,444.0
+sales_amount_total_non_returned,699180.0

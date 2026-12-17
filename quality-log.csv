@@ -1,0 +1,13 @@
+metric,value,action_or_rule,evidence_or_note
+Input rows,525,Count source records before cleaning,525 rows received
+Exact duplicate rows,25,Removed exact duplicate copies; retained first occurrence,No distinct transaction removed solely due to matching amounts
+Rows after exact deduplication,500,Working row count after exact duplicate removal,500 rows remain
+Invalid dates,10,Strict YYYY-MM-DD parse; invalid rows quarantined,Original date text retained in quarantine file
+Missing unit_price,8,Rows with null unit_price quarantined,No price imputation performed
+Overlap: invalid date and missing price,1,Counted once in quarantine total,Issue counts overlap
+Quarantined unique rows,17,Union of invalid-date and missing-price rows,17 rows excluded from clean output
+Accepted clean rows,483,Rows remaining after exact deduplication and quarantine,483 rows in clean CSV
+Repeated order IDs after exact deduplication,0,Checked duplicate order_id values after exact-row removal,0 repeated order IDs in accepted rows
+Accepted returned rows,39,Returned records assigned sales_amount = 0.00,Excluded from non-returned sales total
+Accepted non-returned rows,444,Valid non-returned records calculated as quantity × unit_price,Sales amount calculated to 2 decimals
+Total sales_amount (non-returned),699180.00,Sum of calculated sales_amount for accepted non-returned records,Currency unit not specified in supplied dictionary

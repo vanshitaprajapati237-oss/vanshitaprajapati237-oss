@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Exact duplicates removed; 17 unique rows quarantined; 483 accepted rows,PASS: input=525; exact duplicates removed=25; quarantined=17; accepted=483.,PASS,Full-run counts in quality-log.csv; clean/quarantine CSV row counts
+T02,Missing or empty input,No crash; return 0 clean rows and 0 quarantined rows,PASS: empty input returned 0 clean rows and 0 quarantined rows without crashing.,PASS,Empty DataFrame test using required input columns
+T03,Constraint violation,Negative quantity must raise ValueError,PASS: rejected with ValueError: Constraint violation: quantity must be non-negative.,PASS,Synthetic test row with quantity = -1
