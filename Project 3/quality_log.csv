@@ -1,0 +1,13 @@
+metric,value,notes
+Input records,525.0,Source row count
+Exact duplicate rows removed,25.0,Kept first occurrence; duplicate rows were exact matches
+Unique rows after deduplication,500.0,After exact duplicate removal
+Invalid-date rows quarantined,10.0,Strict YYYY-MM-DD parse; invalid values not repaired
+Missing unit_price rows quarantined,8.0,Missing prices not imputed
+Total quarantined rows,17.0,Union of invalid-date and missing-price rows
+Accepted clean rows,483.0,Deduplicated rows with valid date and unit_price
+Category labels normalized,9.0,Trim whitespace and title-case labels
+Returned records in clean output,39.0,Retained for audit; excluded from net sales/profit calculations
+Net sales,699180.0,INR; quantity × unit_price for non-returned records
+Cost of goods,454517.12,INR; quantity × unit_cost for non-returned records
+Gross profit,244662.88,INR; net sales minus cost of goods

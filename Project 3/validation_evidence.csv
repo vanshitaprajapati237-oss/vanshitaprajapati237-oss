@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Exact duplicates removed; invalid date/missing price rows quarantined; valid rows retained,483 accepted; 25 exact duplicates removed; 17 quarantined,PASS,Input=525; after dedupe=500; accepted=483; quarantined=17
+T02,Missing or empty input,Pipeline should stop safely and report missing/empty input,Simulated empty dataframe: 0 rows; no output records; validation guard flags empty input,PASS,Synthetic test only; source file was not modified
+T03,Constraint violation,Rows with invalid date or missing unit_price must be quarantined,Invalid date=10; missing unit_price=8; quarantined union=17,PASS,Quarantine file includes reason per row; no date or price imputation performed
+T04,Exact duplicate handling,Keep first exact copy; do not remove distinct transactions solely because values match,25 exact duplicate rows removed; 500 rows remain,PASS,Pandas exact-row duplicate check; order_id duplicates correspond to exact duplicate rows
+T05,Financial calculation,Net sales = quantity × unit_price for non-returned records; returned rows contribute zero,"Net sales INR 699,180.00; returned records retained=39",PASS,Calculated fields included in clean_retail_sales.csv
