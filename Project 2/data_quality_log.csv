@@ -1,0 +1,10 @@
+check,result,details
+Input rows,525,Rows read from supplied retail-sales-raw.csv
+Exact duplicate rows removed,25,Exact full-row duplicates; first occurrence retained
+Rows after exact deduplication,500,Input rows minus exact duplicates
+Invalid-date rows quarantined,10,Strict YYYY-MM-DD parsing after deduplication
+Missing-unit_price rows quarantined,8,Missing unit_price after deduplication
+Quarantine rows (union),17,Rows with invalid date OR missing unit_price; overlap counted once
+Accepted clean rows,483,Rows remaining after deduplication and quarantine
+Category labels trimmed/title-cased,8,Whitespace removed and category capitalization standardized
+Reconciliation,525 = 25 + 17 + 483,Input = duplicate removals + quarantined + accepted
