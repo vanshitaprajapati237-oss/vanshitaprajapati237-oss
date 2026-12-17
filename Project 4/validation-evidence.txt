@@ -1,0 +1,20 @@
+[T01] Normal input
+input=525 accepted=483 duplicates=25 quarantined=17
+returned_in_clean=39 revenue=699180.00
+issues: {'exact_duplicate': 25, 'inconsistent_category_label': 8, 'invalid_date': 10, 'missing_unit_price': 8}
+
+[T02] Missing or empty input
+ERROR: input file is empty
+ERROR: input has a header but no records
+ERROR: input file not found: absent.csv
+
+[T03] Constraint violation (synthetic data)
+input=6 accepted=1 duplicates=0 quarantined=5
+returned_in_clean=0 revenue=200.00
+issues: {'conflicting_order_id': 2, 'invalid_date': 1, 'invalid_quantity': 1, 'missing_unit_price': 1}
+
+[T04] Clean output integrity
+Every clean row checked individually.
+
+[T05] Raw data unchanged
+SHA-256: c66e88733035cb993b56192d9900c03d4155e13586e789c7acdfbe39c32c61b2

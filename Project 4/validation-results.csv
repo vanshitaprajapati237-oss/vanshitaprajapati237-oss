@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Exit 0; 525 rows reconcile; 25 exact duplicates removed,Exit 0; 483+25+17=525,PASS,validation-evidence.txt [T01]
+T02,Missing or empty input,"Empty, header-only and absent files each fail; no output written","Exit codes [1, 1, 1]; output created: False",PASS,validation-evidence.txt [T02]
+T03,Constraint violation (synthetic data),"TEST-01 accepted; bad date, missing price, negative quantity, conflicting ID quarantined","Accepted ['TEST-01']; quarantined {'TEST-02': 'invalid_date', 'TEST-03': 'missing_unit_price', 'TEST-04': 'invalid_quantity', 'TEST-05': 'conflicting_order_id'}",PASS,validation-evidence.txt [T03]
+T04,Clean output integrity,Unique IDs; no blank prices; no invalid dates; returned revenue is 0,"483 rows, 483 unique IDs; categories ['Accessories', 'Electronics', 'Home', 'Office']",PASS,validation-evidence.txt [T04]
+T05,Raw data unchanged,Same SHA-256 before and after,Match,PASS,validation-evidence.txt [T05]
